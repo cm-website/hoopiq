@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HoopIQ — Basketball Training, Shot Tracking &amp; Nutrition</title>
+<meta name="description" content="HoopIQ builds a weekly basketball training and nutrition plan for you, counts your made shots from a video, and tracks your progress.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --accent: #F08A3C;
+    --accent-2: #EF6C3D;
+    --accent-soft: rgba(240, 138, 60, 0.14);
+    --bg: #0B0D18;
+    --bg-2: #060714;
+    --surface: #14182A;
+    --surface-2: #1A1F35;
+    --ink: #F4F6FF;
+    --muted: #9AA3C7;
+    --faint: #6F78A3;
+    --line: #23294A;
+    --green: #4DD88A;
+    --blue: #6AA9FF;
+    --purple: #8E8CFF;
+}
+
+html { scroll-behavior: smooth; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+}
+
+section {
+    min-height: 100vh;
+    scroll-margin-top: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 24px 80px;
+    position: relative;
+}
+
+h1, h2, h3, strong, b { font-weight: 600; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    padding: 12px 30px;
+    background: rgba(20, 24, 42, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+
+.navbar-links { display: flex; gap: 8px; list-style: none; }
+
+.navbar-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 15px;
+    padding: 8px 16px;
+    border-radius: 30px;
+    transition: all 0.25s ease;
+}
+
+.navbar-links a:hover { color: var(--accent); }
+
+.navbar-links a.active {
+    color: #fff;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    box-shadow: 0 4px 14px rgba(240, 138, 60, 0.35);
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--ink);
+    margin: 5px 0;
+    border-radius: 2px;
+}
+
+/* ---------- Hero ---------- */
+#home {
+    text-align: center;
+    background:
+        radial-gradient(circle at 18% 22%, rgba(240, 138, 60, 0.18), transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(142, 140, 255, 0.12), transparent 50%),
+        linear-gradient(180deg, #0E1021 0%, var(--bg-2) 100%);
+}
+
+.hero-logo {
+    width: 150px;
+    height: 150px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(239, 108, 61, 0.45);
+    margin-bottom: 32px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 72px);
+    letter-spacing: -2px;
+    line-height: 1.05;
+}
+
+.hero h1 span, .gradient-text {
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tagline {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 640px;
+    margin: 18px auto 36px;
+}
+
+.pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 36px;
+}
+
+.pill {
+    background: rgba(20, 24, 42, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.pill b { color: var(--accent); }
+
+.cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 50px;
+    padding: 0 26px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover { transform: scale(1.05); }
+
+.btn-primary {
+    color: #fff;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    box-shadow: 0 10px 25px rgba(239, 108, 61, 0.35);
+}
+
+.btn-ghost {
+    color: var(--ink);
+    background: rgba(20, 24, 42, 0.7);
+    border: 1px solid var(--line);
+}
+
+/* ---------- Features / carousel ---------- */
+#features {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(240, 138, 60, 0.16), transparent 55%),
+        linear-gradient(160deg, #04050C 0%, #0A0C1A 60%, #120E14 100%);
+    overflow: hidden;
+}
+
+.section-title {
+    font-size: clamp(28px, 4vw, 40px);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.section-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 10px;
+    max-width: 560px;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    height: 70vh;
+    min-height: 600px;
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.carousel {
+    position: relative;
+    width: 280px;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.carousel-slide {
+    position: absolute;
+    width: 270px;
+    height: auto;
+    max-height: 600px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.5s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: auto;
+    max-height: 600px;
+    object-fit: contain;
+    border-radius: 32px;
+    border: 6px solid #1E2236;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+    display: block;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.carousel-slide.prev {
+    opacity: 0.5;
+    transform: translate(-130%, -50%) scale(0.8) rotateY(25deg);
+    z-index: 5;
+}
+
+.carousel-slide.next {
+    opacity: 0.5;
+    transform: translate(30%, -50%) scale(0.8) rotateY(-25deg);
+    z-index: 5;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 20;
+    transition: background 0.25s ease;
+}
+
+.carousel-arrow:hover { background: var(--accent-2); }
+.carousel-arrow.left { left: 2%; }
+.carousel-arrow.right { right: 2%; }
+
+.slide-caption {
+    text-align: center;
+    min-height: 56px;
+    max-width: 540px;
+}
+
+.slide-caption h3 { font-size: 20px; }
+.slide-caption p { color: var(--muted); font-size: 15px; }
+
+.dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active { background: var(--accent); width: 28px; border-radius: 6px; }
+
+/* ---------- Mission ---------- */
+#about {
+    text-align: center;
+    background: linear-gradient(180deg, #0E1021 0%, var(--bg) 100%);
+}
+
+.eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.mission {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 500;
+    line-height: 1.3;
+    max-width: 960px;
+    letter-spacing: -0.5px;
+}
+
+.mission .hl { color: var(--accent); font-weight: 600; }
+
+.how-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    max-width: 1100px;
+    width: 100%;
+    margin-top: 60px;
+    text-align: left;
+}
+
+.how-card {
+    background: rgba(20, 24, 42, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.how-card .num {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.how-card h3 { font-size: 17px; margin-bottom: 6px; }
+.how-card p { font-size: 14px; color: var(--muted); }
+
+/* ---------- Founder ---------- */
+#founder {
+    background:
+        radial-gradient(circle at 50% 30%, rgba(240, 138, 60, 0.12), transparent 55%),
+        var(--bg);
+}
+
+.founder-card {
+    background: rgba(20, 24, 42, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    border-radius: 32px;
+    padding: 56px 48px;
+    max-width: 720px;
+    text-align: center;
+}
+
+.founder-card img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 10px 0 24px;
+    box-shadow: 0 15px 40px rgba(239, 108, 61, 0.35);
+}
+
+.founder-card h2 { font-size: 34px; letter-spacing: -0.5px; }
+
+.founder-card p {
+    color: var(--muted);
+    max-width: 600px;
+    margin: 16px auto 0;
+    font-size: 17px;
+}
+
+/* ---------- Demo / CTA ---------- */
+#demo {
+    text-align: center;
+    background: linear-gradient(180deg, var(--bg) 0%, #0E1021 100%);
+}
+
+#demo .gradient-text {
+    font-size: clamp(36px, 5vw, 56px);
+    letter-spacing: -1px;
+    line-height: 1.15;
+}
+
+.demo-sub { color: var(--muted); font-size: 18px; margin: 14px auto 36px; max-width: 620px; }
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 1000px;
+    width: 100%;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.feature {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 22px;
+}
+
+.feature h3 { font-size: 16px; margin-bottom: 4px; }
+.feature p { font-size: 14px; color: var(--muted); }
+.feature .dotc { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+.status-note {
+    margin-top: 26px;
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background: #04050C;
+    color: rgba(255, 255, 255, 0.75);
+    padding: 40px;
+    border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+footer .brand { color: #fff; }
+footer a.mail { color: var(--accent); text-decoration: none; font-weight: 500; }
+footer a.mail:hover { text-decoration: underline; }
+
+.copyright {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.copyright a { color: rgba(255, 255, 255, 0.75); }
+
+/* ---------- Animations ---------- */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .how-grid { grid-template-columns: repeat(2, 1fr); }
+    .feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .navbar { padding: 10px 18px; }
+
+    .navbar-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: rgba(20, 24, 42, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 14px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .navbar-links.open { display: flex; }
+    .navbar-links a { display: block; text-align: center; }
+    .hamburger { display: block; }
+
+    h1 { font-size: 36px; }
+
+    .carousel-container { min-height: 480px; height: 62vh; }
+
+    .carousel-slide { width: 220px; }
+
+    .carousel-slide img {
+        max-width: 220px;
+        max-height: 52vh;
+    }
+
+    .carousel-slide.prev { transform: translate(-105%, -50%) scale(0.7) rotateY(25deg); }
+    .carousel-slide.next { transform: translate(5%, -50%) scale(0.7) rotateY(-25deg); }
+
+    .carousel-arrow { width: 42px; height: 42px; font-size: 18px; }
+
+    .cta-buttons { flex-direction: column; gap: 15px; }
+
+    .how-grid, .feature-grid { grid-template-columns: 1fr; }
+    .founder-card { padding: 40px 24px; }
+    footer { padding: 32px 20px; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .copyright { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="#home" class="brand"><img src="logo.png" alt="HoopIQ logo">HoopIQ</a>
+    <ul class="navbar-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#founder">Founder</a></li>
+        <li><a href="#demo">Demo</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- SECTION 1 - HERO -->
+<section id="home" class="hero">
+    <img class="hero-logo animate-on-scroll" src="logo.png" alt="HoopIQ app icon">
+    <h1 class="animate-on-scroll">Train smarter. <span>Shoot better.</span></h1>
+    <p class="tagline animate-on-scroll">
+        HoopIQ builds your weekly basketball training and nutrition plan, counts your made
+        shots from a video, and keeps track of every workout.
+    </p>
+    <div class="pill-row animate-on-scroll">
+        <div class="pill"><b>AI</b> weekly training &amp; meal plans</div>
+        <div class="pill"><b>Video</b> shot counting</div>
+        <div class="pill"><b>Progress</b> streaks, time &amp; accuracy</div>
+    </div>
+    <div class="cta-buttons animate-on-scroll">
+        <a href="#features" class="btn btn-primary">&#9654;&nbsp; See it in action</a>
+        <a href="#about" class="btn btn-ghost">How it works</a>
+    </div>
+</section>
+
+<!-- SECTION 2 - FEATURES -->
+<section id="features">
+    <h2 class="section-title animate-on-scroll">SEE IT IN ACTION</h2>
+    <p class="section-sub animate-on-scroll">Real screens from the HoopIQ app.</p>
+
+    <div class="carousel-container">
+        <button class="carousel-arrow left" id="prevBtn" aria-label="Previous screenshot">&#8249;</button>
+        <div class="carousel">
+            <div class="carousel-slide"><img src="appSS/screenshot1.png" alt="HoopIQ home screen"></div>
+            <div class="carousel-slide"><img src="appSS/screenshot2.png" alt="Shooting workout: record or choose a video"></div>
+            <div class="carousel-slide"><img src="appSS/screenshot3.png" alt="Phone setup guide"></div>
+            <div class="carousel-slide"><img src="appSS/screenshot4.png" alt="Shot results with annotated replay"></div>
+            <div class="carousel-slide"><img src="appSS/screenshot5.png" alt="AI coach feedback"></div>
+            <div class="carousel-slide"><img src="appSS/screenshot6.png" alt="Progress screen"></div>
+            <div class="carousel-slide"><img src="appSS/screenshot7.png" alt="Weekly training plan"></div>
+            <div class="carousel-slide"><img src="appSS/screenshot8.png" alt="Nutrition plan with daily macros"></div>
+            <div class="carousel-slide"><img src="appSS/screenshot9.png" alt="Meal details with ingredients"></div>
+        </div>
+        <button class="carousel-arrow right" id="nextBtn" aria-label="Next screenshot">&#8250;</button>
+    </div>
+
+    <div class="slide-caption">
+        <h3 id="capTitle"></h3>
+        <p id="capText"></p>
+    </div>
+    <div class="dots" id="dots"></div>
+</section>
+
+<!-- SECTION 3 - MISSION -->
+<section id="about">
+    <div class="eyebrow animate-on-scroll">Our mission</div>
+    <p class="mission animate-on-scroll">
+        Every player should have a <span class="hl">plan</span>, honest
+        <span class="hl">numbers</span> on their shot, and a way to see
+        that the work is <span class="hl">paying off</span>.
+    </p>
+
+    <div class="how-grid">
+        <div class="how-card animate-on-scroll">
+            <div class="num">1</div>
+            <h3>Tell us about you</h3>
+            <p>Your position, skill level, goals, practice days, allergies and gym access.</p>
+        </div>
+        <div class="how-card animate-on-scroll">
+            <div class="num">2</div>
+            <h3>Get your week</h3>
+            <p>AI writes a 7-day training plan with drills and a 7-day meal plan with calories and macros.</p>
+        </div>
+        <div class="how-card animate-on-scroll">
+            <div class="num">3</div>
+            <h3>Film your shots</h3>
+            <p>Record up to 5 minutes or pick a video. A vision model counts a make only when the ball goes down through the rim.</p>
+        </div>
+        <div class="how-card animate-on-scroll">
+            <div class="num">4</div>
+            <h3>Watch yourself improve</h3>
+            <p>Your streak, workouts, training time and shooting accuracy update after every session.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 4 - FOUNDER -->
+<section id="founder">
+    <div class="founder-card animate-on-scroll">
+        <div class="eyebrow">Meet the team</div>
+        <img src="logo.png" alt="HoopIQ logo">
+        <h2>The HoopIQ Team</h2>
+        <p>
+            The HoopIQ Team designed and built HoopIQ: the Flutter app, the shot-counting
+            video analysis and the AI training and nutrition plans, to help basketball
+            players practice with a plan and track their progress.
+        </p>
+    </div>
+</section>
+
+<!-- SECTION 5 - DEMO / CTA -->
+<section id="demo">
+    <h2 class="gradient-text animate-on-scroll">Ready to Get Started?</h2>
+    <p class="demo-sub animate-on-scroll">Everything HoopIQ does in one app:</p>
+    <div class="feature-grid">
+        <div class="feature animate-on-scroll"><h3><span class="dotc" style="background:var(--accent)"></span>Shot counting</h3><p>Makes, attempts and left/right side from your video, with a marked-up replay.</p></div>
+        <div class="feature animate-on-scroll"><h3><span class="dotc" style="background:var(--purple)"></span>AI coach feedback</h3><p>A short note after each shooting session with one thing to work on next.</p></div>
+        <div class="feature animate-on-scroll"><h3><span class="dotc" style="background:var(--blue)"></span>Weekly training plan</h3><p>Sessions on your practice days, with drills, sets and rest.</p></div>
+        <div class="feature animate-on-scroll"><h3><span class="dotc" style="background:var(--green)"></span>Nutrition plan</h3><p>Meals for every day with calories, protein, carbs, fat and ingredients, avoiding your allergies.</p></div>
+        <div class="feature animate-on-scroll"><h3><span class="dotc" style="background:var(--accent-2)"></span>Free-throw &amp; conditioning trackers</h3><p>Camera-based trackers that run on your phone.</p></div>
+        <div class="feature animate-on-scroll"><h3><span class="dotc" style="background:#F4F6FF"></span>Reminders &amp; progress</h3><p>Training reminders, streaks, time trained, shooting accuracy and strength maxes.</p></div>
+    </div>
+    <div class="cta-buttons animate-on-scroll">
+        <a href="#features" class="btn btn-primary">&#9654;&nbsp; See it in action</a>
+        <a href="mailto:hello@codingmind.com" class="btn btn-ghost">Contact us</a>
+    </div>
+    <div class="status-note animate-on-scroll">HoopIQ is in development and not yet in the app stores. Stay tuned!</div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <a href="#home" class="brand"><img src="logo.png" alt="HoopIQ logo">HoopIQ</a>
+        <a class="mail" href="mailto:hello@codingmind.com">hello@codingmind.com</a>
+    </div>
+    <div class="copyright">&copy; <span id="year">2026</span> HoopIQ. Created by the HoopIQ Team. · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></div>
+</footer>
+
+<script>
+// ---------- 3D carousel ----------
+const captions = [
+    ['Your day at a glance', 'This week\'s shooting, your streak, workouts and time trained, plus your next meal and practice.'],
+    ['Shooting workout', 'Record your shots in the app or choose a video you already filmed.'],
+    ['Set up in seconds', 'A quick guide shows where to put your phone so the rim is in view.'],
+    ['Every make counted', 'Makes, attempts and left/right side, with a replay showing what the model saw.'],
+    ['AI coach feedback', 'One positive note and one focus for your next session.'],
+    ['Track your progress', 'Workouts, time, streak and accuracy by day, week, month or year.'],
+    ['Your weekly training plan', 'Sessions on your practice days, with every drill and its sets.'],
+    ['A nutrition plan that fits', 'Daily calorie and macro targets with a meal plan for each day.'],
+    ['Meals made simple', 'Ingredients, macros and prep time for every meal.']
+];
+
+const slides = document.querySelectorAll('.carousel-slide');
+const totalSlides = slides.length;
+let currentSlide = 0;
+const dotsEl = document.getElementById('dots');
+
+slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot';
+    d.setAttribute('aria-label', 'Go to screenshot ' + (i + 1));
+    d.addEventListener('click', () => { currentSlide = i; updateCarousel(); });
+    dotsEl.appendChild(d);
+});
+
+function updateDots() {
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    document.getElementById('capTitle').textContent = captions[currentSlide][0];
+    document.getElementById('capText').textContent = captions[currentSlide][1];
+}
+
+function updateCarousel() {
+    slides.forEach((slide, index) => {
+        slide.classList.remove('active', 'prev', 'next');
+        if (index === currentSlide) {
+            slide.classList.add('active');
+        } else if (index === (currentSlide - 1 + totalSlides) % totalSlides) {
+            slide.classList.add('prev');
+        } else if (index === (currentSlide + 1) % totalSlides) {
+            slide.classList.add('next');
+        }
+    });
+    updateDots();
+}
+
+function nextSlide() {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateCarousel();
+}
+
+function prevSlide() {
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    updateCarousel();
+}
+
+document.getElementById('nextBtn').addEventListener('click', nextSlide);
+document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+let autoPlay = setInterval(nextSlide, 4000);
+const carouselContainer = document.querySelector('.carousel-container');
+carouselContainer.addEventListener('mouseenter', () => clearInterval(autoPlay));
+carouselContainer.addEventListener('mouseleave', () => {
+    clearInterval(autoPlay);
+    autoPlay = setInterval(nextSlide, 4000);
+});
+
+updateCarousel();
+
+// ---------- Scroll animations ----------
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+}, { threshold: 0.1, rootMargin: '0px' });
+
+document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+// ---------- Smooth scroll + mobile menu ----------
+const navLinks = document.getElementById('navLinks');
+document.getElementById('hamburger').addEventListener('click', () => navLinks.classList.toggle('open'));
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+        navLinks.classList.remove('open');
+    });
+});
+
+// ---------- Active nav link ----------
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.navbar-links a');
+window.addEventListener('scroll', () => {
+    let current = 'home';
+    sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 200) current = s.id;
+    });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
