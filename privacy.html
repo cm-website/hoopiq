@@ -63,8 +63,6 @@ ads, but YouTube may show ads in the workout videos it plays (see "YouTube video
       computer-vision model counts your shots. The uploaded video is deleted from the server after it is analyzed. We
       keep the results (makes, attempts and left/right side) and a marked-up replay of the video in your account so
       you can watch it again.</li>
-  <li><b>Free-throw tracker:</b> shot detection runs on your phone. When you save a session, the app may upload the
-      recording to your account's storage.</li>
   <li><b>Conditioning tracker:</b> pose detection runs entirely on your phone. Only the completed workout is saved, not
       the camera images.</li>
 </ul>
@@ -92,8 +90,9 @@ address or password to OpenAI.</p>
 <p>We do not sell your information or use it for advertising.</p>
 
 <h2>YouTube videos</h2>
-<p>The drill videos in your training plan and the videos under <b>Training &rarr; Free Workout</b> are YouTube videos
-played inside the app with YouTube's embedded player. When you play one:</p>
+<p>The drill videos in your training plan play inside the app with YouTube's embedded player. Videos under
+<b>Training &rarr; Free Workout</b> open in the YouTube app (or in your browser if YouTube isn't installed), where
+YouTube's own terms and your YouTube account settings apply. When you watch one:</p>
 <ul>
   <li>The video is streamed directly from YouTube, and <b>YouTube may show ads</b> before or during it. These ads are
       chosen and served by YouTube (Google), not by HoopIQ, and HoopIQ does not earn money from them or share any of
@@ -110,9 +109,9 @@ played inside the app with YouTube's embedded player. When you play one:</p>
   <li><b>Google Firebase</b> (Authentication, Cloud Firestore, Cloud Storage and App Check) stores your account, app data
       and replay videos, and helps confirm that requests come from the real app.</li>
   <li><b>OpenAI</b> generates your plans and coach feedback, as described above.</li>
-  <li><b>YouTube</b> (Google) plays the workout and drill videos and may show its own ads in them, as described in
+  <li><b>YouTube</b> (Google) hosts and plays the workout and drill videos and may show its own ads in them, as described in
       "YouTube videos" above. Google's privacy policy applies to those videos.</li>
-  <li><b>Google ML Kit</b> runs the free-throw and conditioning trackers on your phone.</li>
+  <li><b>Google ML Kit</b> runs the conditioning tracker on your phone.</li>
 </ul>
 <p>Firebase, OpenAI and ML Kit process data on our behalf under their own privacy and security terms. YouTube
 processes data about the videos you watch under Google's own privacy policy.</p>
@@ -125,7 +124,8 @@ the account that sent the request. No system is perfectly secure, but we work to
 <h2>Keeping and deleting your data</h2>
 <p>We keep your data while your account exists. You can delete your account at any time in the app under
 <b>Profile &rarr; Delete Account</b>. This permanently deletes your profile, plans, workout and meal history, strength
-records, shot results, the replay and free-throw videos stored for your account, and the account itself.</p>
+records, shot results, the replay videos stored for your account (including free-throw videos saved by earlier versions
+of the app), and the account itself.</p>
 <p>If anything could not be deleted (for example because the HoopIQ server was unreachable at the time), or you cannot
 access the app, email us and we will delete it for you.</p>
 
